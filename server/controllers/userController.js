@@ -34,12 +34,12 @@ const clerkWebhooks = async (req, res) => {
       case "user.updated": {
         const userData = {
           email: data.email_addresses[0].email_address,
-          firstname: data.first_name,
+          firstName: data.first_name,
           lastName: data.last_name,
           photo: data.image_url,
         };
 
-        await userModel.findByIdAndUpdate({ clerkId: data.id }, userData);
+        await userModel.findOneAndUpdate({ clerkId: data.id }, userData);
         res.json({});
 
         break;
