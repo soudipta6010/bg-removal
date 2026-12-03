@@ -17,6 +17,7 @@ await connectDB();
 app.use(express.json())
 app.use(cors())
 
+
 //API Routes
 app.get("/", (req, res) => res.send("API Working"))
 app.use("/api/user", userRouter)
