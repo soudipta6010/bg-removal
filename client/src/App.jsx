@@ -5,12 +5,15 @@ import Result from "./pages/Result";
 import BuyCredit from "./pages/BuyCredit";
 import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
+import { ToastContainer, toast } from 'react-toastify';
+import "react-toastify/dist/ReactToastify.css"
 
 
 
 function App() {
   return(
     <div className="min-h-screen bg-slate-50">
+      <ToastContainer position="bottom-right"/>
       <NavBar/>
       
       <Routes>
