@@ -66,6 +66,12 @@ const userCredits = async (req, res) => {
     const { clerkId } = req.body;
 
     const userData = await userModel.findOne({ clerkId });
+    if (!userData) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found in database"
+      });
+    }
 
     res.json({ success: true, credit: userData.creditBalance });
   } catch (error) {
@@ -76,5 +82,5 @@ const userCredits = async (req, res) => {
 
 export { 
   clerkWebhooks, 
-  userCredit 
+  userCredits 
 };

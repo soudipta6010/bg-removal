@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 
+
 //Middleware function to get JWT token to get clerkId
 const authUser = async (req, res, next) => {
   try {
@@ -9,7 +10,7 @@ const authUser = async (req, res, next) => {
     }
 
     const token_decode = jwt.decode(token);
-    req.body.clerkId = token_decode.clerkId;
+    req.body = { clerkId: token_decode.clerkId };
 
     next();
     
